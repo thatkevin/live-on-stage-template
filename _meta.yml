@@ -1,0 +1,30 @@
+name: Live on Stage
+accent_color: "#f97316"
+# Editable-content manifest (GigKit #1090 / on-site edit mode #1183). Each key
+# matches an {% editable %} tag; snippet-scope text is editable in place on the
+# live site, record regions (artists/acts) deep-link to their admin pages.
+content:
+- key: los_hero_intro
+  label: Hero intro
+  type: richtext
+  scope: snippet
+- key: los_about_heading
+  label: About heading
+  type: text
+  scope: snippet
+- key: los_about_p1
+  label: About paragraph 1
+  type: richtext
+  scope: snippet
+- key: los_about_p2
+  label: About paragraph 2
+  type: richtext
+  scope: snippet
+- key: los_support_heading
+  label: Support heading
+  type: text
+  scope: snippet
+- key: los_support_body
+  label: Support body
+  type: richtext
+  scope: snippet
