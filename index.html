@@ -14,7 +14,7 @@ title: Live on Stage — A Tin Music and Arts Project
       Loud.<span class="text-los"> Live.</span> Yours.
     </h1>
     <p class="text-xl text-zinc-200 max-w-2xl leading-relaxed mb-8">
-      {% if site.data.snippets.los_hero_intro %}{{ site.data.snippets.los_hero_intro.body }}{% elsif programme and programme.description %}{{ programme.description }}{% else %}Young musicians form bands, write songs and play real gigs. For instrumentalists aged 11-18 at Grade 4 and above. No covers band - your music, on a proper stage.{% endif %}
+      {% editable "los_hero_intro" %}{% if site.data.snippets.los_hero_intro %}{{ site.data.snippets.los_hero_intro.body }}{% elsif programme and programme.description %}{{ programme.description }}{% else %}Young musicians form bands, write songs and play real gigs. For instrumentalists aged 11-18 at Grade 4 and above. No covers band - your music, on a proper stage.{% endif %}{% endeditable %}
     </p>
     <div class="flex flex-wrap gap-3">
       <a href="#programme" class="bg-los text-black text-sm font-black uppercase tracking-wide px-6 py-3 rounded hover:bg-[#ea6a0c] transition-colors">See the gigs</a>
@@ -29,9 +29,9 @@ title: Live on Stage — A Tin Music and Arts Project
 <section id="about" class="py-16 px-4 sm:px-6 bg-zinc-950">
   <div class="max-w-2xl mx-auto">
     <p class="text-xs tracking-[0.25em] uppercase text-los font-bold mb-4">The programme</p>
-    <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-6">{% if site.data.snippets.los_about_heading %}{{ site.data.snippets.los_about_heading.body }}{% else %}Start a band. Play it loud.{% endif %}</h2>
-    <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% if site.data.snippets.los_about_p1 %}{{ site.data.snippets.los_about_p1.body }}{% else %}Live on Stage takes young instrumentalists and turns them into gigging bands - writing songs, rehearsing properly, and performing live to a real crowd.{% endif %}</p>
-    <p class="text-sm text-zinc-400 leading-relaxed">{% if site.data.snippets.los_about_p2 %}{{ site.data.snippets.los_about_p2.body }}{% else %}Run by <a href="https://the-tin.gigkit.site" class="text-los hover:underline">The Tin</a> as part of our charitable mission to give the next generation of Coventry musicians a stage and the skills to own it.{% endif %}</p>
+    <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-6">{% editable "los_about_heading" %}{% if site.data.snippets.los_about_heading %}{{ site.data.snippets.los_about_heading.body }}{% else %}Start a band. Play it loud.{% endif %}{% endeditable %}</h2>
+    <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% editable "los_about_p1" %}{% if site.data.snippets.los_about_p1 %}{{ site.data.snippets.los_about_p1.body }}{% else %}Live on Stage takes young instrumentalists and turns them into gigging bands - writing songs, rehearsing properly, and performing live to a real crowd.{% endif %}{% endeditable %}</p>
+    <p class="text-sm text-zinc-400 leading-relaxed">{% editable "los_about_p2" %}{% if site.data.snippets.los_about_p2 %}{{ site.data.snippets.los_about_p2.body }}{% else %}Run by <a href="https://the-tin.gigkit.site" class="text-los hover:underline">The Tin</a> as part of our charitable mission to give the next generation of Coventry musicians a stage and the skills to own it.{% endif %}{% endeditable %}</p>
   </div>
 </section>
 
@@ -43,7 +43,7 @@ title: Live on Stage — A Tin Music and Arts Project
     {% if site.data.acts.size > 0 %}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-800">
       {% for band in site.data.acts %}
-      <a href="/acts/{{ band.slug }}/" class="group bg-zinc-950 hover:bg-zinc-900 transition-colors flex flex-col">
+      {% editable_record "act" band.id %}<a href="/acts/{{ band.slug }}/" class="group bg-zinc-950 hover:bg-zinc-900 transition-colors flex flex-col">
         <div class="aspect-square overflow-hidden bg-zinc-900">
           {% if band.photo %}
           <img src="{{ band.photo.square | default: band.photo.medium }}" alt="{{ band.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -61,7 +61,7 @@ title: Live on Stage — A Tin Music and Arts Project
           {% endif %}
           {% if band.members.size > 0 %}<p class="text-xs text-zinc-500 mt-auto pt-2">{{ band.members.size }} member{% unless band.members.size == 1 %}s{% endunless %}</p>{% endif %}
         </div>
-      </a>
+      </a>{% endeditable_record %}
       {% endfor %}
     </div>
     {% else %}
@@ -130,8 +130,8 @@ title: Live on Stage — A Tin Music and Arts Project
   <div class="max-w-screen-xl mx-auto flex flex-col md:flex-row gap-8 items-center">
     <div class="flex-1">
       <p class="text-xs tracking-[0.25em] uppercase text-tin-yellow font-bold mb-2">This is The Tin's work</p>
-      <h2 class="text-2xl font-black tracking-tight uppercase mb-3">{% if site.data.snippets.los_support_heading %}{{ site.data.snippets.los_support_heading.body }}{% else %}Help us put young bands on stage{% endif %}</h2>
-      <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">{% if site.data.snippets.los_support_body %}{{ site.data.snippets.los_support_body.body }}{% else %}As a registered charity, The Tin relies on donations, grants and fundraising to run programmes like Live on Stage. If you believe young people deserve a real stage, please consider supporting us.{% endif %}</p>
+      <h2 class="text-2xl font-black tracking-tight uppercase mb-3">{% editable "los_support_heading" %}{% if site.data.snippets.los_support_heading %}{{ site.data.snippets.los_support_heading.body }}{% else %}Help us put young bands on stage{% endif %}{% endeditable %}</h2>
+      <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">{% editable "los_support_body" %}{% if site.data.snippets.los_support_body %}{{ site.data.snippets.los_support_body.body }}{% else %}As a registered charity, The Tin relies on donations, grants and fundraising to run programmes like Live on Stage. If you believe young people deserve a real stage, please consider supporting us.{% endif %}{% endeditable %}</p>
     </div>
     <div class="flex flex-col gap-3 flex-shrink-0">
       <a href="https://the-tin.gigkit.site/#support" class="bg-tin-red text-white text-sm font-black uppercase px-8 py-3 rounded hover:bg-[#c0474d] transition-colors text-center">Donate to The Tin</a>
