@@ -67,11 +67,14 @@ title: Live on Stage — A Tin Music and Arts Project
     <a href="/gigs/" class="text-mute hover:text-ink text-[15px] shrink-0">All gigs →</a>
   </div>
 
-  {% if programme and programme.events.size > 0 %}
+  {% assign shown = 0 %}
+  {% if programme %}
   <div class="divide-y divide-ink/10 border-y border-ink/10">
-    {% for event_ref in programme.events limit: 5 %}
+    {% for event_ref in programme.events %}
+      {% if shown >= 5 %}{% break %}{% endif %}
       {% assign event = site.data.upcoming_events | where: "slug", event_ref.slug | first %}
-      {% unless event %}{% assign event = site.data.previous_events | where: "slug", event_ref.slug | first %}{% endunless %}
+      {% if event %}
+      {% assign shown = shown | plus: 1 %}
       <a href="{% if event.ticket_url %}{{ event.ticket_url }}{% else %}{{ site.data.settings.tin_url }}/events/{{ event_ref.slug }}/{% endif %}"{% if event.ticket_url %} target="_blank" rel="noopener"{% endif %} class="group flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-5 hover:bg-ink/[.03] px-3 -mx-3 rounded-xl transition-colors">
         <div class="flex items-baseline gap-2 sm:w-32 shrink-0">
           <span class="text-3xl font-medium leading-none">{{ event_ref.start_date | date: "%-d" }}</span>
@@ -79,14 +82,16 @@ title: Live on Stage — A Tin Music and Arts Project
         </div>
         <div class="flex-1">
           <p class="text-lg font-semibold group-hover:text-los transition-colors">{{ event_ref.name }}</p>
-          {% if event and event.locations.size > 0 %}<p class="text-mute text-sm">{{ event.locations[0].name }}</p>{% endif %}
+          {% if event.locations.size > 0 %}<p class="text-mute text-sm">{{ event.locations[0].name }}</p>{% endif %}
         </div>
         <span class="shrink-0 text-[13px] font-semibold {% if event.free_entry %}text-faint px-4 py-1.5{% else %}border border-ink/20 rounded-full px-4 py-1.5 group-hover:border-los group-hover:text-los{% endif %} transition-colors">{% if event.free_entry %}Free entry{% else %}Tickets{% endif %}</span>
       </a>
+      {% endif %}
     {% endfor %}
   </div>
-  {% else %}
-  <p class="text-mute">Next gigs coming soon.</p>
+  {% endif %}
+  {% if shown == 0 %}
+  <p class="text-mute">No gigs on sale right now — <a href="/gigs/" class="text-ink underline decoration-los/40 underline-offset-2 hover:decoration-los">see past shows</a>.</p>
   {% endif %}
 </section>
 
