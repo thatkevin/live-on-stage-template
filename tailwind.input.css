@@ -1,16 +1,21 @@
 @import "tailwindcss";
 
+/* Live on Stage — record-label redesign (#1203).
+   Light, editorial, Bonsound-inspired: near-black navy ink on white,
+   one orange brand accent, a per-band vivid colour system (applied inline
+   per band, so those colours need no Tailwind classes here). */
 @theme {
-  --font-sans: "Nunito", "sans-serif";
-  --color-tin-red: #d85b61;
-  --color-tin-yellow: #edc656;
-  --color-tin-teal: #0b8793;
-  --color-delia-cyan: #00d4e8;
-  --color-delia-red: #e8002a;
-  --color-boudica: #c9a84c;
-  --color-los: #f97316;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-ink:   #10233b;  /* near-black navy — text + dark blocks */
+  --color-mute:  #5d6b7e;  /* secondary text */
+  --color-faint: #8a96a6;  /* tertiary text / meta */
+  --color-paper: #ffffff;  /* page */
+
+  --color-los:      #f97316; /* Live on Stage brand orange (accent) */
   --color-los-dark: #c2410c;
 }
 
+@source "./*.html";
 @source "./**/*.html";
-@source inline("{hover:,focus:,}{text,bg,border}-{tin-red,tin-yellow,tin-teal,delia-cyan,delia-red,boudica,los,los-dark}");
+@source "./_layouts/*.html";
