@@ -4,138 +4,130 @@ title: Live on Stage — A Tin Music and Arts Project
 ---
 
 {% assign programme = site.data.programmes | where: "slug", "live-on-stage" | first %}
+{% assign bandcolors = "#f97316,#db2777,#2563eb,#059669,#7c3aed,#0e7490,#e11d48,#4f46e5" | split: "," %}
 
-<!-- Hero: loud, gig-poster energy -->
-<section class="relative bg-black overflow-hidden">
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(249,115,22,0.25),transparent_55%)]"></div>
-  <div class="relative max-w-screen-xl mx-auto px-4 sm:px-6 pt-16 pb-14">
-    <img src="/images/logo.png" alt="Live on Stage" class="w-full max-w-xl mb-10" />
-    <h1 class="text-5xl sm:text-7xl font-black tracking-tight leading-[0.9] uppercase mb-6 los-glow">
-      Loud.<span class="text-los"> Live.</span> Yours.
-    </h1>
-    <p class="text-xl text-zinc-200 max-w-2xl leading-relaxed mb-8">
-      {% editable "los_hero_intro" %}{% if site.data.snippets.los_hero_intro %}{{ site.data.snippets.los_hero_intro.body }}{% elsif programme and programme.description %}{{ programme.description }}{% else %}Young musicians form bands, write songs and play real gigs. For instrumentalists aged 11-18 at Grade 4 and above. No covers band - your music, on a proper stage.{% endif %}{% endeditable %}
-    </p>
-    <div class="flex flex-wrap gap-3">
-      <a href="#programme" class="bg-los text-black text-sm font-black uppercase tracking-wide px-6 py-3 rounded hover:bg-[#ea6a0c] transition-colors">See the gigs</a>
-      <a href="https://the-tin.gigkit.site/#support" class="border-2 border-los text-los text-sm font-black uppercase tracking-wide px-6 py-3 rounded hover:bg-los hover:text-black transition-colors">Get involved</a>
+<!-- HERO -->
+<section class="px-6 sm:px-10 lg:px-16 pt-16 lg:pt-24 pb-14 max-w-5xl">
+  <p class="text-[13px] uppercase tracking-[0.2em] text-los font-semibold mb-6">{% editable "los_hero_kicker" %}{% if site.data.snippets.los_hero_kicker %}{{ site.data.snippets.los_hero_kicker.body }}{% else %}Coventry · ages 11–18{% endif %}{% endeditable %}</p>
+  <h1 class="text-[2.6rem] sm:text-6xl lg:text-7xl font-medium leading-[1.02] tracking-tight mb-7">{% editable "los_hero_heading" %}{% if site.data.snippets.los_hero_heading %}{{ site.data.snippets.los_hero_heading.body }}{% else %}Young bands from Coventry, on a real stage.{% endif %}{% endeditable %}</h1>
+  <p class="text-lg sm:text-xl text-mute leading-relaxed max-w-2xl mb-9">{% editable "los_hero_intro" %}{% if site.data.snippets.los_hero_intro %}{{ site.data.snippets.los_hero_intro.body }}{% elsif programme and programme.description %}{{ programme.description }}{% else %}Live on Stage takes young instrumentalists and turns them into gigging bands — writing their own songs, rehearsing properly, and playing live to a real crowd. No covers band. Your music, your name, up in lights.{% endif %}{% endeditable %}</p>
+  <div class="flex flex-wrap gap-3">
+    <a href="#bands" class="bg-los text-white text-[15px] font-semibold rounded-full px-7 py-3 hover:bg-ink transition-colors">Meet the bands</a>
+    <a href="/gigs/" class="border border-ink/20 text-ink text-[15px] font-semibold rounded-full px-7 py-3 hover:border-ink transition-colors">See the gigs</a>
+  </div>
+  <div class="flex gap-1.5 mt-14" aria-hidden="true">
+    <span class="h-1.5 w-16 rounded-full" style="background:#f97316"></span>
+    <span class="h-1.5 w-10 rounded-full" style="background:#db2777"></span>
+    <span class="h-1.5 w-20 rounded-full" style="background:#2563eb"></span>
+    <span class="h-1.5 w-8  rounded-full" style="background:#059669"></span>
+    <span class="h-1.5 w-14 rounded-full" style="background:#7c3aed"></span>
+    <span class="h-1.5 w-10 rounded-full" style="background:#0e7490"></span>
+  </div>
+</section>
+
+<!-- BANDS — approved Act EPKs the bands self-edit (#990) -->
+<section id="bands" class="px-6 sm:px-10 lg:px-16 py-14 border-t border-ink/10">
+  <div class="flex items-end justify-between mb-9 gap-4">
+    <div>
+      <h2 class="text-3xl sm:text-4xl font-medium tracking-tight">{% editable "los_bands_heading" %}{% if site.data.snippets.los_bands_heading %}{{ site.data.snippets.los_bands_heading.body }}{% else %}The bands{% endif %}{% endeditable %}</h2>
+      <p class="text-mute mt-1">{% editable "los_bands_intro" %}{% if site.data.snippets.los_bands_intro %}{{ site.data.snippets.los_bands_intro.body }}{% else %}The acts on the Live on Stage roster.{% endif %}{% endeditable %}</p>
     </div>
   </div>
-</section>
 
-<div class="h-1 bg-los"></div>
-
-<!-- About -->
-<section id="about" class="py-16 px-4 sm:px-6 bg-zinc-950">
-  <div class="max-w-2xl mx-auto">
-    <p class="text-xs tracking-[0.25em] uppercase text-los font-bold mb-4">The programme</p>
-    <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-6">{% editable "los_about_heading" %}{% if site.data.snippets.los_about_heading %}{{ site.data.snippets.los_about_heading.body }}{% else %}Start a band. Play it loud.{% endif %}{% endeditable %}</h2>
-    <p class="text-sm text-zinc-400 leading-relaxed mb-4">{% editable "los_about_p1" %}{% if site.data.snippets.los_about_p1 %}{{ site.data.snippets.los_about_p1.body }}{% else %}Live on Stage takes young instrumentalists and turns them into gigging bands - writing songs, rehearsing properly, and performing live to a real crowd.{% endif %}{% endeditable %}</p>
-    <p class="text-sm text-zinc-400 leading-relaxed">{% editable "los_about_p2" %}{% if site.data.snippets.los_about_p2 %}{{ site.data.snippets.los_about_p2.body }}{% else %}Run by <a href="https://the-tin.gigkit.site" class="text-los hover:underline">The Tin</a> as part of our charitable mission to give the next generation of Coventry musicians a stage and the skills to own it.{% endif %}{% endeditable %}</p>
-  </div>
-</section>
-
-<!-- Bands — the approved Act EPKs the bands self-edit (#990). -->
-<section id="bands" class="py-16 px-4 sm:px-6 bg-black border-t border-zinc-900">
-  <div class="max-w-screen-xl mx-auto">
-    <p class="text-xs tracking-[0.25em] uppercase text-los font-bold mb-4">On the roster</p>
-    <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-10">Bands</h2>
-    {% if site.data.acts.size > 0 %}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-800">
-      {% for band in site.data.acts %}
-      {% editable_record "act" band.id %}<a href="/acts/{{ band.slug }}/" class="group bg-zinc-950 hover:bg-zinc-900 transition-colors flex flex-col">
-        <div class="aspect-square overflow-hidden bg-zinc-900">
-          {% if band.photo %}
-          <img src="{{ band.photo.square | default: band.photo.medium }}" alt="{{ band.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          {% else %}
-          <div class="w-full h-full flex items-center justify-center text-zinc-700">
-            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
-          </div>
-          {% endif %}
-        </div>
-        <div class="p-5 flex flex-col flex-1 gap-2">
-          <h3 class="text-xl font-black uppercase tracking-tight group-hover:text-los transition-colors">{{ band.name }}</h3>
-          {% if band.tagline and band.tagline != '' %}<p class="text-sm text-zinc-400">{{ band.tagline }}</p>{% endif %}
-          {% if band.genres.size > 0 %}
-          <div class="flex flex-wrap gap-1">{% for g in band.genres limit: 3 %}<span class="text-xs bg-zinc-800 text-zinc-400 px-2 py-0.5 rounded">{{ g }}</span>{% endfor %}</div>
-          {% endif %}
-          {% if band.members.size > 0 %}<p class="text-xs text-zinc-500 mt-auto pt-2">{{ band.members.size }} member{% unless band.members.size == 1 %}s{% endunless %}</p>{% endif %}
-        </div>
-      </a>{% endeditable_record %}
-      {% endfor %}
-    </div>
-    {% else %}
-    <p class="text-zinc-500 text-sm max-w-xl">Our bands are getting their profiles ready — check back soon to meet the acts playing Live on Stage.</p>
-    {% endif %}
-  </div>
-</section>
-
-<!-- Programme / gigs -->
-<section id="programme" class="py-16 px-4 sm:px-6 bg-black border-t border-zinc-900">
-  <div class="max-w-screen-xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-10">The gigs</h2>
-    {% if programme %}
-      {% assign prog_events = programme.events %}
-      {% if prog_events.size > 0 %}
-      <div class="flex flex-col divide-y divide-zinc-900">
-        {% for event_ref in prog_events %}
-          {% assign event = site.data.upcoming_events | where: "slug", event_ref.slug | first %}
-          {% unless event %}{% assign event = site.data.previous_events | where: "slug", event_ref.slug | first %}{% endunless %}
-          <div class="py-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 group hover:bg-zinc-950 px-2 -mx-2 rounded transition-colors">
-            <span class="text-sm font-black text-los uppercase min-w-[160px]">{{ event_ref.start_date | date: "%-d %b %Y" }}</span>
-            <span class="text-base font-bold text-white flex-1">
-              {% if event %}
-                <a href="{% if event.ticket_url %}{{ event.ticket_url }}{% else %}https://the-tin.gigkit.site/events/{{ event.slug }}/{% endif %}"
-                   {% if event.ticket_url %}target="_blank" rel="noopener"{% endif %}
-                   class="hover:text-los transition-colors">{{ event_ref.name }}</a>
-              {% else %}{{ event_ref.name }}{% endif %}
-            </span>
-            {% if event and event.locations.size > 0 %}<span class="text-xs text-zinc-500">{{ event.locations[0].name }}</span>{% endif %}
-            <span class="text-sm font-black text-los uppercase">{% if event %}{% if event.free_entry %}Free{% elsif event.ticket_url %}Tickets{% endif %}{% endif %}</span>
-          </div>
-        {% endfor %}
-      </div>
-      {% else %}<p class="text-zinc-500 text-sm">Next gigs coming soon.</p>{% endif %}
-    {% else %}<p class="text-zinc-500 text-sm">Programme information coming soon.</p>{% endif %}
-  </div>
-</section>
-
-<!-- News -->
-{% if programme and programme.news and programme.news.size > 0 %}
-<section id="news" class="py-16 px-4 sm:px-6 bg-zinc-950 border-t border-zinc-900">
-  <div class="max-w-screen-xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-10">News</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {% for article in programme.news %}
-      <article class="flex flex-col bg-zinc-900 group">
-        {% if article.cover_image %}
-        <a href="{{ article.url }}" class="block overflow-hidden">
-          <img src="{{ article.cover_image.card }}" alt="{{ article.title }}" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-        </a>
+  {% if site.data.acts.size > 0 %}
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+    {% for band in site.data.acts %}
+    {% assign ci = forloop.index0 | modulo: bandcolors.size %}{% assign bc = bandcolors[ci] %}
+    {% editable_record "act" band.id %}<a href="/acts/{{ band.slug }}/" class="band-card block rounded-2xl p-5 text-white" style="background:{{ bc }}">
+      <div class="flex items-center gap-3 mb-5">
+        {% if band.photo %}
+        <img src="{{ band.photo.square | default: band.photo.medium }}" alt="{{ band.name }}" class="w-11 h-11 rounded-full object-cover ring-2 ring-white/40" loading="lazy" />
+        {% else %}
+        <span class="w-11 h-11 rounded-full bg-white/25 flex items-center justify-center text-base font-bold">{{ band.name | slice: 0 | upcase }}</span>
         {% endif %}
-        <div class="p-5 flex-1 flex flex-col border-t-2 border-los">
-          <h3 class="text-lg font-black uppercase leading-tight text-white mb-2"><a href="{{ article.url }}" class="hover:text-los transition-colors">{{ article.title }}</a></h3>
-          {% if article.pull_quote %}<p class="text-sm text-zinc-400 leading-relaxed mb-4">{{ article.pull_quote }}</p>{% endif %}
-          <a href="{{ article.url }}" class="mt-auto self-start text-xs font-black uppercase tracking-wide text-los hover:underline">Find out more →</a>
+        {% if band.members.size > 0 %}<span class="text-[11px] uppercase tracking-[0.15em] text-white/80">{{ band.members.size }}-piece</span>{% endif %}
+      </div>
+      <h3 class="text-2xl font-semibold leading-tight mb-1">{{ band.name }}</h3>
+      {% if band.tagline and band.tagline != '' %}<p class="text-white/85 text-[15px] mb-4">{{ band.tagline }}</p>{% else %}<div class="mb-4"></div>{% endif %}
+      {% if band.genres.size > 0 %}
+      <div class="flex flex-wrap gap-1.5">{% for g in band.genres limit: 3 %}<span class="text-[12px] bg-white/20 rounded-full px-2.5 py-0.5">{{ g }}</span>{% endfor %}</div>
+      {% endif %}
+    </a>{% endeditable_record %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-mute max-w-xl">Our bands are getting their profiles ready — check back soon to meet the acts playing Live on Stage.</p>
+  {% endif %}
+</section>
+
+<!-- GIGS (homepage teaser → /gigs/) -->
+<section id="gigs" class="px-6 sm:px-10 lg:px-16 py-14 border-t border-ink/10">
+  <div class="flex items-end justify-between mb-9 gap-4">
+    <h2 class="text-3xl sm:text-4xl font-medium tracking-tight">{% editable "los_gigs_heading" %}{% if site.data.snippets.los_gigs_heading %}{{ site.data.snippets.los_gigs_heading.body }}{% else %}Upcoming gigs{% endif %}{% endeditable %}</h2>
+    <a href="/gigs/" class="text-mute hover:text-ink text-[15px] shrink-0">All gigs →</a>
+  </div>
+
+  {% if programme and programme.events.size > 0 %}
+  <div class="divide-y divide-ink/10 border-y border-ink/10">
+    {% for event_ref in programme.events limit: 5 %}
+      {% assign event = site.data.upcoming_events | where: "slug", event_ref.slug | first %}
+      {% unless event %}{% assign event = site.data.previous_events | where: "slug", event_ref.slug | first %}{% endunless %}
+      <a href="{% if event.ticket_url %}{{ event.ticket_url }}{% else %}{{ site.data.settings.tin_url }}/events/{{ event_ref.slug }}/{% endif %}"{% if event.ticket_url %} target="_blank" rel="noopener"{% endif %} class="group flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-5 hover:bg-ink/[.03] px-3 -mx-3 rounded-xl transition-colors">
+        <div class="flex items-baseline gap-2 sm:w-32 shrink-0">
+          <span class="text-3xl font-medium leading-none">{{ event_ref.start_date | date: "%-d" }}</span>
+          <span class="text-faint text-sm">{{ event_ref.start_date | date: "%b %Y" }}</span>
         </div>
-      </article>
-      {% endfor %}
-    </div>
+        <div class="flex-1">
+          <p class="text-lg font-semibold group-hover:text-los transition-colors">{{ event_ref.name }}</p>
+          {% if event and event.locations.size > 0 %}<p class="text-mute text-sm">{{ event.locations[0].name }}</p>{% endif %}
+        </div>
+        <span class="shrink-0 text-[13px] font-semibold {% if event.free_entry %}text-faint px-4 py-1.5{% else %}border border-ink/20 rounded-full px-4 py-1.5 group-hover:border-los group-hover:text-los{% endif %} transition-colors">{% if event.free_entry %}Free entry{% else %}Tickets{% endif %}</span>
+      </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-mute">Next gigs coming soon.</p>
+  {% endif %}
+</section>
+
+<!-- NEWS (homepage teaser → /news/) -->
+{% if programme and programme.news and programme.news.size > 0 %}
+<section id="news" class="px-6 sm:px-10 lg:px-16 py-14 border-t border-ink/10">
+  <div class="flex items-end justify-between mb-9 gap-4">
+    <h2 class="text-3xl sm:text-4xl font-medium tracking-tight">{% editable "los_news_heading" %}{% if site.data.snippets.los_news_heading %}{{ site.data.snippets.los_news_heading.body }}{% else %}News{% endif %}{% endeditable %}</h2>
+    <a href="/news/" class="text-mute hover:text-ink text-[15px] shrink-0">All news →</a>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+    {% for article in programme.news limit: 2 %}
+    <article class="group">
+      <a href="{{ article.url }}" class="block rounded-2xl overflow-hidden aspect-[16/10] mb-4 bg-ink/5">
+        {% if article.cover_image %}<img src="{{ article.cover_image.card }}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy">{% endif %}
+      </a>
+      {% if article.published_at %}<p class="text-faint text-sm mb-1">{{ article.published_at | date: "%-d %b %Y" }}</p>{% endif %}
+      <h3 class="text-2xl font-medium leading-snug mb-2 group-hover:text-los transition-colors"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+      {% if article.pull_quote %}<p class="text-mute">{{ article.pull_quote }}</p>{% endif %}
+    </article>
+    {% endfor %}
   </div>
 </section>
 {% endif %}
 
-<!-- Support -->
-<section class="py-16 px-4 sm:px-6 bg-zinc-900 border-t border-zinc-800">
-  <div class="max-w-screen-xl mx-auto flex flex-col md:flex-row gap-8 items-center">
-    <div class="flex-1">
-      <p class="text-xs tracking-[0.25em] uppercase text-tin-yellow font-bold mb-2">This is The Tin's work</p>
-      <h2 class="text-2xl font-black tracking-tight uppercase mb-3">{% editable "los_support_heading" %}{% if site.data.snippets.los_support_heading %}{{ site.data.snippets.los_support_heading.body }}{% else %}Help us put young bands on stage{% endif %}{% endeditable %}</h2>
-      <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">{% editable "los_support_body" %}{% if site.data.snippets.los_support_body %}{{ site.data.snippets.los_support_body.body }}{% else %}As a registered charity, The Tin relies on donations, grants and fundraising to run programmes like Live on Stage. If you believe young people deserve a real stage, please consider supporting us.{% endif %}{% endeditable %}</p>
+<!-- ABOUT + SUPPORT -->
+<section id="about" class="px-6 sm:px-10 lg:px-16 py-14 border-t border-ink/10">
+  <div class="grid lg:grid-cols-2 gap-12 items-start">
+    <div class="max-w-xl">
+      <h2 class="text-3xl sm:text-4xl font-medium tracking-tight mb-5">{% editable "los_about_heading" %}{% if site.data.snippets.los_about_heading %}{{ site.data.snippets.los_about_heading.body }}{% else %}About Live on Stage{% endif %}{% endeditable %}</h2>
+      <p class="text-mute text-lg leading-relaxed mb-4">{% editable "los_about_p1" %}{% if site.data.snippets.los_about_p1 %}{{ site.data.snippets.los_about_p1.body }}{% else %}Live on Stage is a programme for young instrumentalists in Coventry, aged 11–18 and grade 4 and above. Over a term, we help you form a band, write original songs, rehearse like professionals and play a proper gig to a real audience.{% endif %}{% endeditable %}</p>
+      <p class="text-mute text-lg leading-relaxed">{% editable "los_about_p2" %}{% if site.data.snippets.los_about_p2 %}{{ site.data.snippets.los_about_p2.body }}{% else %}It's run by <a href="{{ site.data.settings.tin_url }}" class="text-ink underline decoration-los/40 underline-offset-2 hover:decoration-los">The Tin</a> as part of our charitable mission: giving the next generation of Coventry musicians a stage, and the skills to own it.{% endif %}{% endeditable %}</p>
     </div>
-    <div class="flex flex-col gap-3 flex-shrink-0">
-      <a href="https://the-tin.gigkit.site/#support" class="bg-tin-red text-white text-sm font-black uppercase px-8 py-3 rounded hover:bg-[#c0474d] transition-colors text-center">Donate to The Tin</a>
-      <a href="https://the-tin.gigkit.site/#newsletter" class="border border-zinc-600 text-zinc-300 text-sm font-semibold px-8 py-3 rounded hover:border-white hover:text-white transition-colors text-center">Stay in the loop</a>
+    <div id="support" class="rounded-3xl bg-ink text-white p-8 sm:p-10">
+      <p class="text-[12px] uppercase tracking-[0.2em] text-los font-semibold mb-3">{% editable "los_support_kicker" %}{% if site.data.snippets.los_support_kicker %}{{ site.data.snippets.los_support_kicker.body }}{% else %}Support the programme{% endif %}{% endeditable %}</p>
+      <h3 class="text-2xl sm:text-3xl font-medium leading-snug mb-4">{% editable "los_support_heading" %}{% if site.data.snippets.los_support_heading %}{{ site.data.snippets.los_support_heading.body }}{% else %}Help us put young bands on a real stage.{% endif %}{% endeditable %}</h3>
+      <p class="text-white/70 leading-relaxed mb-7">{% editable "los_support_body" %}{% if site.data.snippets.los_support_body %}{{ site.data.snippets.los_support_body.body }}{% else %}As a registered charity, The Tin relies on donations and grants to run free programmes like Live on Stage. If you believe young people deserve a stage, please chip in.{% endif %}{% endeditable %}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="{{ site.data.settings.tin_url }}/#support" class="bg-los text-white font-semibold rounded-full px-7 py-3 hover:bg-white hover:text-ink transition-colors">Donate</a>
+        <a href="{{ site.data.settings.tin_url }}/#newsletter" class="border border-white/25 text-white font-semibold rounded-full px-7 py-3 hover:border-white transition-colors">Join the newsletter</a>
+      </div>
     </div>
   </div>
 </section>

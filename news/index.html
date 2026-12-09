@@ -1,0 +1,32 @@
+---
+layout: default
+title: News
+permalink: /news/
+---
+
+{% assign programme = site.data.programmes | where: "slug", "live-on-stage" | first %}
+
+<section class="px-6 sm:px-10 lg:px-16 pt-16 lg:pt-20 pb-6 max-w-5xl">
+  <p class="text-[13px] uppercase tracking-[0.2em] text-los font-semibold mb-5">Live on Stage</p>
+  <h1 class="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight mb-5">{% editable "los_news_heading" %}{% if site.data.snippets.los_news_heading %}{{ site.data.snippets.los_news_heading.body }}{% else %}News{% endif %}{% endeditable %}</h1>
+  <p class="text-lg text-mute leading-relaxed max-w-2xl">{% editable "los_news_page_intro" %}{% if site.data.snippets.los_news_page_intro %}{{ site.data.snippets.los_news_page_intro.body }}{% else %}Studio sessions, showcases and what the Live on Stage bands are up to.{% endif %}{% endeditable %}</p>
+</section>
+
+<section class="px-6 sm:px-10 lg:px-16 py-10">
+  {% if programme and programme.news and programme.news.size > 0 %}
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for article in programme.news %}
+    <article class="group">
+      <a href="{{ article.url }}" class="block rounded-2xl overflow-hidden aspect-[16/10] mb-4 bg-ink/5">
+        {% if article.cover_image %}<img src="{{ article.cover_image.card | default: article.cover_image.medium }}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy">{% endif %}
+      </a>
+      {% if article.published_at %}<p class="text-faint text-sm mb-1">{{ article.published_at | date: "%-d %b %Y" }}</p>{% endif %}
+      <h2 class="text-xl font-medium leading-snug mb-2 group-hover:text-los transition-colors"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+      {% if article.pull_quote %}<p class="text-mute text-[15px]">{{ article.pull_quote }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-mute">No news just yet — check back soon.</p>
+  {% endif %}
+</section>

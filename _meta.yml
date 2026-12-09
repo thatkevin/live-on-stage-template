@@ -4,8 +4,40 @@ accent_color: "#f97316"
 # matches an {% editable %} tag; snippet-scope text is editable in place on the
 # live site, record regions (artists/acts) deep-link to their admin pages.
 content:
+- key: los_hero_kicker
+  label: Hero kicker
+  type: text
+  scope: snippet
+- key: los_hero_heading
+  label: Hero headline
+  type: text
+  scope: snippet
 - key: los_hero_intro
   label: Hero intro
+  type: richtext
+  scope: snippet
+- key: los_bands_heading
+  label: Bands heading
+  type: text
+  scope: snippet
+- key: los_bands_intro
+  label: Bands intro
+  type: text
+  scope: snippet
+- key: los_gigs_heading
+  label: Gigs heading
+  type: text
+  scope: snippet
+- key: los_gigs_page_intro
+  label: Gigs page intro
+  type: richtext
+  scope: snippet
+- key: los_news_heading
+  label: News heading
+  type: text
+  scope: snippet
+- key: los_news_page_intro
+  label: News page intro
   type: richtext
   scope: snippet
 - key: los_about_heading
@@ -19,6 +51,10 @@ content:
 - key: los_about_p2
   label: About paragraph 2
   type: richtext
+  scope: snippet
+- key: los_support_kicker
+  label: Support kicker
+  type: text
   scope: snippet
 - key: los_support_heading
   label: Support heading
