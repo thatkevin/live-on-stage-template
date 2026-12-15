@@ -7,7 +7,7 @@ permalink: /news/
 {% assign programme = site.data.programmes | where: "slug", "live-on-stage" | first %}
 
 <section class="px-6 sm:px-10 lg:px-16 pt-16 lg:pt-20 pb-6 max-w-5xl">
-  <p class="text-[13px] uppercase tracking-[0.2em] text-los font-semibold mb-5">Live on Stage</p>
+  <p class="text-[13px] uppercase tracking-[0.2em] text-los font-semibold mb-5">{% editable "los_news_kicker" %}{{ site.data.snippets.los_news_kicker.body | default: "Live on Stage" }}{% endeditable %}</p>
   <h1 class="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight mb-5">{% editable "los_news_heading" %}{% if site.data.snippets.los_news_heading %}{{ site.data.snippets.los_news_heading.body }}{% else %}News{% endif %}{% endeditable %}</h1>
   <p class="text-lg text-mute leading-relaxed max-w-2xl">{% editable "los_news_page_intro" %}{% if site.data.snippets.los_news_page_intro %}{{ site.data.snippets.los_news_page_intro.body }}{% else %}Studio sessions, showcases and what the Live on Stage bands are up to.{% endif %}{% endeditable %}</p>
 </section>
@@ -27,6 +27,6 @@ permalink: /news/
     {% endfor %}
   </div>
   {% else %}
-  <p class="text-mute">No news just yet — check back soon.</p>
+  <p class="text-mute">{% editable "los_news_empty" %}{{ site.data.snippets.los_news_empty.body | default: "No news just yet — check back soon." }}{% endeditable %}</p>
   {% endif %}
 </section>
