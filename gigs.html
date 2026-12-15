@@ -7,7 +7,7 @@ permalink: /gigs/
 {% assign programme = site.data.programmes | where: "slug", "live-on-stage" | first %}
 
 <section class="px-6 sm:px-10 lg:px-16 pt-16 lg:pt-20 pb-6 max-w-5xl">
-  <p class="text-[13px] uppercase tracking-[0.2em] text-los font-semibold mb-5">Live on Stage</p>
+  <p class="text-[13px] uppercase tracking-[0.2em] text-los font-semibold mb-5">{% editable "los_gigs_kicker" %}{{ site.data.snippets.los_gigs_kicker.body | default: "Live on Stage" }}{% endeditable %}</p>
   <h1 class="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight mb-5">{% editable "los_gigs_heading" %}{% if site.data.snippets.los_gigs_heading %}{{ site.data.snippets.los_gigs_heading.body }}{% else %}Gigs{% endif %}{% endeditable %}</h1>
   <p class="text-lg text-mute leading-relaxed max-w-2xl">{% editable "los_gigs_page_intro" %}{% if site.data.snippets.los_gigs_page_intro %}{{ site.data.snippets.los_gigs_page_intro.body }}{% else %}Every Live on Stage show — our young bands playing live across Coventry. Grab tickets and come down.{% endif %}{% endeditable %}</p>
 </section>
@@ -15,7 +15,7 @@ permalink: /gigs/
 {% if programme %}
 <!-- Upcoming -->
 <section class="px-6 sm:px-10 lg:px-16 py-10">
-  <h2 class="text-xs uppercase tracking-[0.2em] text-faint font-semibold mb-5">Upcoming</h2>
+  <h2 class="text-xs uppercase tracking-[0.2em] text-faint font-semibold mb-5">{% editable "los_gigs_upcoming_heading" %}{{ site.data.snippets.los_gigs_upcoming_heading.body | default: "Upcoming" }}{% endeditable %}</h2>
   {% assign upcoming_count = 0 %}
   <div class="divide-y divide-ink/10 border-y border-ink/10">
     {% for event_ref in programme.events %}
@@ -37,7 +37,7 @@ permalink: /gigs/
       {% endif %}
     {% endfor %}
   </div>
-  {% if upcoming_count == 0 %}<p class="text-mute">No gigs on sale right now — check back soon.</p>{% endif %}
+  {% if upcoming_count == 0 %}<p class="text-mute">{% editable "los_gigs_upcoming_empty" %}{{ site.data.snippets.los_gigs_upcoming_empty.body | default: "No gigs on sale right now — check back soon." }}{% endeditable %}</p>{% endif %}
 </section>
 
 <!-- Past -->
@@ -45,7 +45,7 @@ permalink: /gigs/
 {% for event_ref in programme.events %}{% assign past = site.data.previous_events | where: "slug", event_ref.slug | first %}{% if past %}{% assign past_count = past_count | plus: 1 %}{% endif %}{% endfor %}
 {% if past_count > 0 %}
 <section class="px-6 sm:px-10 lg:px-16 py-10 border-t border-ink/10">
-  <h2 class="text-xs uppercase tracking-[0.2em] text-faint font-semibold mb-5">Past shows</h2>
+  <h2 class="text-xs uppercase tracking-[0.2em] text-faint font-semibold mb-5">{% editable "los_gigs_past_heading" %}{{ site.data.snippets.los_gigs_past_heading.body | default: "Past shows" }}{% endeditable %}</h2>
   <div class="divide-y divide-ink/10 border-y border-ink/10">
     {% for event_ref in programme.events %}
       {% assign event = site.data.previous_events | where: "slug", event_ref.slug | first %}
@@ -63,5 +63,5 @@ permalink: /gigs/
 </section>
 {% endif %}
 {% else %}
-<section class="px-6 sm:px-10 lg:px-16 py-10"><p class="text-mute">Programme information coming soon.</p></section>
+<section class="px-6 sm:px-10 lg:px-16 py-10"><p class="text-mute">{% editable "los_gigs_programme_empty" %}{{ site.data.snippets.los_gigs_programme_empty.body | default: "Programme information coming soon." }}{% endeditable %}</p></section>
 {% endif %}

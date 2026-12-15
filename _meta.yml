@@ -64,3 +64,63 @@ content:
   label: Support body
   type: richtext
   scope: snippet
+- key: los_hero_cta_bands
+  label: 'Hero bands button'
+  type: text
+  scope: snippet
+- key: los_hero_cta_gigs
+  label: 'Hero gigs button'
+  type: text
+  scope: snippet
+- key: los_bands_empty
+  label: 'Bands empty message'
+  type: richtext
+  scope: snippet
+- key: los_gigs_all_link
+  label: 'All gigs link'
+  type: text
+  scope: snippet
+- key: los_gigs_empty
+  label: 'Gigs empty message'
+  type: richtext
+  scope: snippet
+- key: los_news_all_link
+  label: 'All news link'
+  type: text
+  scope: snippet
+- key: los_support_cta_donate
+  label: 'Donate button'
+  type: text
+  scope: snippet
+- key: los_support_cta_newsletter
+  label: 'Newsletter button'
+  type: text
+  scope: snippet
+- key: los_gigs_kicker
+  label: 'Gigs page kicker'
+  type: text
+  scope: snippet
+- key: los_gigs_upcoming_heading
+  label: 'Gigs upcoming heading'
+  type: text
+  scope: snippet
+- key: los_gigs_upcoming_empty
+  label: 'Gigs upcoming empty'
+  type: richtext
+  scope: snippet
+- key: los_gigs_past_heading
+  label: 'Gigs past heading'
+  type: text
+  scope: snippet
+- key: los_gigs_programme_empty
+  label: 'Gigs programme empty'
+  type: richtext
+  scope: snippet
+- key: los_news_kicker
+  label: 'News page kicker'
+  type: text
+  scope: snippet
+- key: los_news_empty
+  label: 'News empty message'
+  type: richtext
+  scope: snippet
